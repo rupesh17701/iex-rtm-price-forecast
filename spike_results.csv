@@ -1,0 +1,8 @@
+Model,Recall_%,Precision_%,Spike_Start_Recall_%,MAE_Spikes,MAE_Spike_Starts,MAE_Normal
+Naive (last known),93.92,93.19,0.0,240.37,3891.07,633.03
+Seasonal Naive (1 day),82.01,82.09,48.76,898.97,2625.85,1198.38
+Seasonal Naive (7 days),62.53,62.73,38.57,2209.75,3619.86,1868.94
+Linear Regression,81.47,97.46,1.65,764.57,3435.82,572.96
+Random Forest,90.13,98.16,6.89,337.41,2856.19,537.01
+XGBoost,89.71,98.38,16.8,344.54,2542.07,513.7
+LightGBM,91.83,97.58,11.02,271.78,3017.58,502.95
