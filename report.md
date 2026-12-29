@@ -14,6 +14,21 @@ Two intervals on 17 July 2024 are missing and were not filled.
 - Training and validation to 31 March 2026. Test from 1 April to 30 October 2026.
 - Model chosen on validation MAE before the test period was used.
 
+## Why these algorithms
+We moved from simple to complex, so each extra step had to prove its value.
+
+- **Naive (last known price):** RTM prices change little over short periods (autocorrelation 0.96 at 15 minutes), so this is the minimum standard to beat.
+- **Seasonal Naive (1 and 7 days):** prices repeat a daily pattern (autocorrelation 0.78 at 1 day). This tests whether that pattern alone is enough. It is not.
+- **Linear Regression:** simple and easy to explain. It tests whether straight-line effects are enough. It lost to Naive in the test period, because prices jump sharply and stop at a cap.
+- **Random Forest:** averages many decision trees, so it can learn sudden jumps and combinations, such as a high bid ratio in the evening, and it resists noise.
+- **XGBoost:** builds trees one after another, each correcting earlier mistakes. It is a strong choice for table data like ours. It was trained on squared error, which focuses on large errors.
+- **LightGBM:** also boosting, and fast on large data. It was trained on absolute error, which matches our main metric (MAE) and is less disturbed by extreme spikes.
+- **LightGBM classifier (spike starts):** a jump to a spike is a rare yes/no event, so a model that gives a probability suits it better than a price model.
+
+**Why LightGBM was selected:** it had the lowest MAE on validation data, and it was also the best on the unseen test period.
+
+**Not used:** ARIMA/SARIMA (harder to use with a 96-block daily cycle and many extra inputs) and LSTM (slower to train and harder to explain). They were not tested, so we do not claim they are worse.
+
 ## Test results
                              MAE     RMSE  WAPE_%  MAE_Better_than_Naive_%
 Naive (last known)        518.13  1104.03   10.41                     0.00
