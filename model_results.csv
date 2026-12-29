@@ -1,0 +1,8 @@
+Model,MAE,RMSE,WAPE_%,MAE_Better_than_Naive_%
+Naive (last known),518.13,1104.03,10.41,0.0
+Seasonal Naive (1 day),1110.77,1995.22,22.31,-114.38
+Seasonal Naive (7 days),1968.66,3073.5,39.55,-279.95
+Linear Regression,629.02,992.21,12.64,-21.4
+Random Forest,478.6,876.66,9.61,7.63
+XGBoost,464.2,829.65,9.32,10.41
+LightGBM,435.31,857.4,8.74,15.98
