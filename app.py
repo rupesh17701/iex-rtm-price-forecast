@@ -1,4 +1,5 @@
 from pathlib import Path
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -45,7 +46,8 @@ else:
 
 st.header("Model comparison (April to October 2026)")
 st.dataframe(results)
-st.bar_chart(results["MAE"])
+st.altair_chart(alt.Chart(results.reset_index()).mark_bar().encode(
+    x=alt.X("MAE", title="MAE (Rs/MWh), lower is better"), y=alt.Y("Model", sort="x", title=None)))
 
 st.header("Price spikes (Rs 9,000/MWh or more)")
 st.dataframe(spikes)
@@ -55,4 +57,6 @@ st.subheader("Spike-start warnings")
 st.dataframe(pd.read_csv(folder / "spike_start_results.csv", index_col=0))
 
 st.header("Feature importance")
-st.bar_chart(importance)
+st.altair_chart(alt.Chart(importance.reset_index()).mark_bar().encode(
+    x=alt.X("MAE_Increase", title="Rise in MAE when the feature is shuffled (Rs/MWh)"),
+    y=alt.Y("Feature", sort="-x", title=None)))
